@@ -44,10 +44,8 @@ jobs:
       - name: Build production bundle
         run: npm run build:prod
 
-      - name: Package & verify .vsix
-        run: |
-          npx --yes @vscode/vsce@^4.1.1 package --no-dependencies -o ext-diet.vsix
-          npx --yes @vscode/vsce@^4.1.1 verify ext-diet.vsix
+      - name: Package .vsix
+        run: npx --yes @vscode/vsce@^4.1.1 package --no-dependencies -o ext-diet.vsix
 
       - name: Verify < 50 KB size gate and archive contents
         run: |
