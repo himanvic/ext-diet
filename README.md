@@ -2,6 +2,8 @@
 
 # ExtDiet — Extension Bloat & Usage Profiler
 
+[![VS Code Marketplace](https://img.shields.io/badge/VS%20Code%20Marketplace-ExtDiet-007ACC.svg)](https://marketplace.visualstudio.com/items?itemName=himanvic.ext-diet)
+[![Open VSX](https://img.shields.io/badge/Open%20VSX-ExtDiet-C160EF.svg)](https://open-vsx.org/extension/himanvic/ext-diet)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-brightgreen.svg)](#architecture)
 [![Offline First](https://img.shields.io/badge/network%20requests-0-brightgreen.svg)](#privacy--security)
@@ -68,7 +70,7 @@ ExtDiet uses a **compact two-panel native sidebar** built exclusively on VS Code
 | Setting | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `extDiet.dormantDays` | `number` | `30` | Days without activation before a tracked code extension is promoted to *Confirmed Dormant*. |
-| `extDiet.sortBy` | `"lastUsed" \| "diskSize"` | `"lastUsed"` | Default sort order inside profiler buckets (*Heavyweight* always sorts by disk size). |
+| `extDiet.sortBy` | `"lastUsed", "diskSize"` | `"lastUsed"` | Default sort order inside profiler buckets (*Heavyweight* always sorts by disk size). |
 | `extDiet.showStatusBar` | `boolean` | `true` | Show a compact status bar indicator when confirmed dormant count meets threshold. |
 | `extDiet.statusBarThreshold` | `number` | `1` | Minimum confirmed dormant extensions required before showing the status bar badge. |
 | `extDiet.showActivityBadge` | `boolean` | `true` | Show a count badge on the ExtDiet Activity Bar icon when confirmed dormant or `*` startup risks exist. |

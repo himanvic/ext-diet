@@ -6,3 +6,4 @@ dist-test/
 .DS_Store
 Thumbs.db
 coverage/
+assets/reddit-preview.png
