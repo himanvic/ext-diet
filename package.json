@@ -1,0 +1,296 @@
+{
+  "name": "ext-diet",
+  "displayName": "ExtDiet — Extension Bloat & Usage Profiler",
+  "description": "Local-first VS Code extension profiler: disk bloat, startup triggers, real usage tracking, Markdown/JSON reports, and dependency-safe cleanup. Zero telemetry, zero Webviews, zero runtime deps.",
+  "version": "0.1.0",
+  "publisher": "himanvic",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "qna": "marketplace",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/himanvic/ext-diet.git"
+  },
+  "bugs": {
+    "url": "https://github.com/himanvic/ext-diet/issues"
+  },
+  "homepage": "https://github.com/himanvic/ext-diet#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "unused",
+    "bloat",
+    "performance",
+    "cleanup",
+    "extensions"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "extDiet",
+          "title": "ExtDiet",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "extDiet": [
+        {
+          "id": "extDiet.overviewView",
+          "name": "Diet Overview"
+        },
+        {
+          "id": "extDiet.auditView",
+          "name": "Extension Profiler"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "extDiet.selectLens",
+        "title": "ExtDiet: Switch Filter Lens",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "extDiet.quickClean",
+        "title": "ExtDiet: Quick Clean Wizard",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "extDiet.refresh",
+        "title": "ExtDiet: Refresh Profile",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "extDiet.forceRescan",
+        "title": "ExtDiet: Recalculate Disk Sizes",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "extDiet.toggleSort",
+        "title": "ExtDiet: Toggle Sort (Last Used / Disk Size)",
+        "icon": "$(arrow-swap)"
+      },
+      {
+        "command": "extDiet.exportReport",
+        "title": "ExtDiet: Export Audit Report (Markdown / JSON)",
+        "icon": "$(export)"
+      },
+      {
+        "command": "extDiet.workspaceCleanup",
+        "title": "ExtDiet: Mark Unused for This Workspace",
+        "icon": "$(folder-active)"
+      },
+      {
+        "command": "extDiet.openSettings",
+        "title": "ExtDiet: Open Settings",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "extDiet.openExtension",
+        "title": "ExtDiet: Inspect / Disable",
+        "icon": "$(extensions)"
+      },
+      {
+        "command": "extDiet.revealFolder",
+        "title": "ExtDiet: Reveal Extension Folder on Disk",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "extDiet.uninstallExtension",
+        "title": "ExtDiet: Uninstall Extension",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "extDiet.pinExtension",
+        "title": "ExtDiet: Pin / Keep Forever",
+        "icon": "$(pin)"
+      },
+      {
+        "command": "extDiet.unpinExtension",
+        "title": "ExtDiet: Unpin Extension",
+        "icon": "$(pinned)"
+      },
+      {
+        "command": "extDiet.copyDisableCli",
+        "title": "ExtDiet: Copy Disable CLI Command",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "extDiet.focusView",
+        "title": "ExtDiet: Open Extension Profiler"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "extDiet.quickClean",
+          "when": "view == extDiet.overviewView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "extDiet.refresh",
+          "when": "view == extDiet.overviewView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "extDiet.selectLens",
+          "when": "view == extDiet.auditView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "extDiet.quickClean",
+          "when": "view == extDiet.auditView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "extDiet.toggleSort",
+          "when": "view == extDiet.auditView",
+          "group": "navigation@3"
+        },
+        {
+          "command": "extDiet.exportReport",
+          "when": "view == extDiet.auditView",
+          "group": "navigation@4"
+        },
+        {
+          "command": "extDiet.workspaceCleanup",
+          "when": "view == extDiet.auditView",
+          "group": "1_workspace@1"
+        },
+        {
+          "command": "extDiet.forceRescan",
+          "when": "view == extDiet.auditView",
+          "group": "2_tools@1"
+        },
+        {
+          "command": "extDiet.refresh",
+          "when": "view == extDiet.auditView",
+          "group": "2_tools@2"
+        },
+        {
+          "command": "extDiet.openSettings",
+          "when": "view == extDiet.auditView",
+          "group": "2_tools@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "extDiet.openExtension",
+          "when": "view == extDiet.auditView && viewItem =~ /^ext:/",
+          "group": "inline@1"
+        },
+        {
+          "command": "extDiet.pinExtension",
+          "when": "view == extDiet.auditView && viewItem == ext:unpinned",
+          "group": "inline@2"
+        },
+        {
+          "command": "extDiet.unpinExtension",
+          "when": "view == extDiet.auditView && viewItem == ext:pinned",
+          "group": "inline@2"
+        },
+        {
+          "command": "extDiet.uninstallExtension",
+          "when": "view == extDiet.auditView && viewItem =~ /^ext:/",
+          "group": "inline@3"
+        },
+        {
+          "command": "extDiet.openExtension",
+          "when": "view == extDiet.auditView && viewItem =~ /^ext:/",
+          "group": "1_manage@1"
+        },
+        {
+          "command": "extDiet.revealFolder",
+          "when": "view == extDiet.auditView && viewItem =~ /^ext:/",
+          "group": "1_manage@2"
+        },
+        {
+          "command": "extDiet.uninstallExtension",
+          "when": "view == extDiet.auditView && viewItem =~ /^ext:/",
+          "group": "1_manage@3"
+        },
+        {
+          "command": "extDiet.pinExtension",
+          "when": "view == extDiet.auditView && viewItem == ext:unpinned",
+          "group": "2_pin@1"
+        },
+        {
+          "command": "extDiet.unpinExtension",
+          "when": "view == extDiet.auditView && viewItem == ext:pinned",
+          "group": "2_pin@1"
+        },
+        {
+          "command": "extDiet.copyDisableCli",
+          "when": "view == extDiet.auditView && viewItem =~ /^ext:/",
+          "group": "3_cli@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ExtDiet",
+      "properties": {
+        "extDiet.dormantDays": {
+          "type": "number",
+          "default": 30,
+          "minimum": 1,
+          "description": "Days without activation before a tracked code extension is promoted to Confirmed Dormant."
+        },
+        "extDiet.sortBy": {
+          "type": "string",
+          "enum": [
+            "lastUsed",
+            "diskSize"
+          ],
+          "default": "lastUsed",
+          "description": "Default sort order inside profiler buckets (Heavyweight always sorts by disk size)."
+        },
+        "extDiet.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Display a compact status bar indicator when confirmed dormant extensions exceed the threshold."
+        },
+        "extDiet.statusBarThreshold": {
+          "type": "number",
+          "default": 1,
+          "minimum": 1,
+          "description": "Minimum confirmed dormant extensions required before showing the status bar badge."
+        },
+        "extDiet.showActivityBadge": {
+          "type": "boolean",
+          "default": true,
+          "description": "Display a count badge on the ExtDiet Activity Bar icon when confirmed dormant or high-risk (*) startup extensions exist."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node esbuild.config.mjs",
+    "build:prod": "node esbuild.config.mjs --production",
+    "watch": "node esbuild.config.mjs --watch",
+    "test": "node esbuild.config.mjs --test && node --test dist-test/classifier.test.js dist-test/profiler.test.js dist-test/report.test.js dist-test/diskScanner.test.js dist-test/storage.test.js dist-test/cliHelper.test.js dist-test/jsoncHelper.test.js",
+    "vscode:prepublish": "npm run typecheck && npm run build:prod",
+    "package": "npx --yes @vscode/vsce@^4.1.1 package --no-dependencies"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}

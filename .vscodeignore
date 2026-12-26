@@ -1,0 +1,21 @@
+# Source & tests
+src/**
+test/**
+dist-test/**
+assets/**
+
+# Tooling & configs
+.vscode/**
+.github/**
+tsconfig.json
+esbuild.config.mjs
+.gitignore
+SECURITY.md
+*.vsix
+*.map
+*.log
+.env*
+coverage/**
+
+# Dependencies (runtime dependencies are empty; esbuild bundles extension)
+node_modules/**
